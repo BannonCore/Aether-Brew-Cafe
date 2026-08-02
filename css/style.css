@@ -573,3 +573,149 @@ body.modal-open{overflow:hidden}
     margin:0;
   }
 }
+
+
+/* Featured Grand Opening flyer in Events */
+.featured-event-flyer{
+  max-width:700px;
+  margin:0 auto 1.35rem;
+  padding:.55rem;
+  background:#24150f;
+  border:1px solid #a8752d;
+  box-shadow:0 12px 30px rgba(0,0,0,.26);
+}
+.featured-flyer-button{
+  display:block;
+  width:100%;
+  padding:0;
+  border:0;
+  background:transparent;
+  cursor:zoom-in;
+}
+.featured-flyer-button img{
+  display:block;
+  width:100%;
+  max-height:520px;
+  object-fit:contain;
+  background:#0e0805;
+}
+.featured-event-flyer figcaption{
+  display:grid;
+  gap:.15rem;
+  padding:.7rem .5rem .2rem;
+  color:#f4e1bc;
+  line-height:1.35;
+  text-align:center;
+}
+.featured-event-flyer figcaption strong{
+  color:#f0ca79;
+}
+.featured-event-flyer figcaption span{
+  font-size:.86rem;
+  color:#d5c09a;
+}
+
+.flyer-lightbox{
+  position:fixed;
+  z-index:90;
+  inset:0;
+  display:none;
+  place-items:center;
+  padding:1rem;
+}
+.flyer-lightbox.open{
+  display:grid;
+}
+.flyer-lightbox-backdrop{
+  position:absolute;
+  inset:0;
+  background:rgba(3,2,1,.92);
+  backdrop-filter:blur(6px);
+}
+.flyer-lightbox-panel{
+  position:relative;
+  z-index:1;
+  max-width:min(900px,96vw);
+  max-height:94vh;
+}
+.flyer-lightbox-panel img{
+  display:block;
+  max-width:100%;
+  max-height:94vh;
+  object-fit:contain;
+  border:1px solid #d4a34d;
+  box-shadow:0 24px 80px rgba(0,0,0,.7);
+}
+.flyer-lightbox-close{
+  position:absolute;
+  z-index:2;
+  top:.4rem;
+  right:.4rem;
+  width:2.7rem;
+  height:2.7rem;
+  border:1px solid #d4a34d;
+  border-radius:50%;
+  color:#fff4d8;
+  background:rgba(18,10,7,.9);
+  font-size:1.8rem;
+  cursor:pointer;
+}
+.flyer-lightbox-close:hover,
+.flyer-lightbox-close:focus-visible{
+  background:#0b4b78;
+  outline:2px solid #f0ca79;
+  outline-offset:2px;
+}
+
+@media(max-width:700px){
+  .featured-flyer-button img{
+    max-height:62vh;
+  }
+  .flyer-lightbox{
+    padding:.4rem;
+  }
+}
+
+
+/* Simplified Events page */
+.event-type{
+  display:none;
+}
+.events-notice{
+  display:none;
+}
+
+
+/* Events page simplified to flyer only */
+.events-layout,
+.events-list,
+.event-details,
+.events-notice{
+  display:none !important;
+}
+
+.events-simple-content{
+  max-width:720px;
+  margin:0 auto 1rem;
+}
+
+.event-summary-card{
+  margin:0 auto;
+  padding:1.15rem 1.25rem;
+  color:#2b1a0f;
+  background:rgba(255,249,232,.72);
+  border:1px solid rgba(126,77,27,.42);
+  box-shadow:inset 0 0 0 5px rgba(126,77,27,.06);
+  text-align:center;
+  line-height:1.6;
+}
+.event-summary-card h3{
+  margin:.1rem 0 .55rem;
+  color:#4b2a14;
+  font-size:clamp(1.45rem,4vw,2rem);
+}
+.event-summary-card p{
+  margin:.55rem auto;
+  max-width:52ch;
+  color:#5d3b21;
+}

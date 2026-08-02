@@ -193,36 +193,50 @@
         Relaxed community gatherings, special performances and themed evenings at The Aether Brew Café.
       </p>
 
-      <div class="events-layout">
-        <div class="events-list" id="events-list" role="list" aria-label="Café events"></div>
+      <figure class="featured-event-flyer">
+        <button class="featured-flyer-button" id="featured-flyer-button" type="button"
+                aria-label="View the Grand Opening flyer at full size">
+          <img src="assets/events/grand-opening-flyer.png"
+               alt="Grand Opening flyer for The Aether Brew Café on 2 August, 7 PM to 10 PM AEST, at Sephirot, Shirogane, Ward 23, Plot 49."
+               loading="lazy" decoding="async">
+        </button>
+        <figcaption>
+          <strong>Grand Opening — 2nd of August, 7 PM–10 PM AEST</strong>
+          <span>Click the flyer to view it at full size.</span>
+        </figcaption>
+      </figure>
 
-        <article class="event-details" id="event-details">
-          <div class="event-details-icon" id="event-details-icon" aria-hidden="true"></div>
-          <p class="event-type" id="event-details-type"></p>
-          <h3 id="event-details-title"></h3>
-          <p id="event-details-summary"></p>
-
-          <div class="event-detail-block">
-            <h4>What to Expect</h4>
-            <p id="event-details-expect"></p>
-          </div>
-
-          <div class="event-detail-block">
-            <h4>Schedule</h4>
-            <p id="event-details-schedule"></p>
-          </div>
+      
+      <div class="events-simple-content">
+        <article class="event-summary-card">
+          <h3>Grand Opening</h3>
+          <p>
+            Join us for the grand opening of <strong>The Aether Brew Café</strong> and enjoy a cozy Eorzean evening
+            filled with warm drinks, sweet treats, hearty bites, and a welcoming atmosphere.
+          </p>
+          <p>
+            <strong>2nd of August · 7 PM AEST – 10 PM AEST</strong><br>
+            <strong>Location:</strong> Sephirot · Shirogane · Ward 23 · Plot 49
+          </p>
         </article>
       </div>
 
-      <div class="events-notice">
-        <strong>Event dates and performers will be announced through the café community.</strong>
-        <span>No booking is required unless an event announcement says otherwise.</span>
-      </div>
-
       <button class="modal-action" type="button" data-close-events>Return to the Café</button>
+
     </section>
   </div>
 
+
+
+  <div class="flyer-lightbox" id="flyer-lightbox" aria-hidden="true" role="dialog"
+       aria-modal="true" aria-label="Grand Opening flyer">
+    <div class="flyer-lightbox-backdrop" data-close-flyer></div>
+    <div class="flyer-lightbox-panel">
+      <button class="flyer-lightbox-close" type="button" aria-label="Close flyer" data-close-flyer>×</button>
+      <img src="assets/events/grand-opening-flyer.png"
+           alt="Grand Opening flyer for The Aether Brew Café on 2 August, 7 PM to 10 PM AEST, at Sephirot, Shirogane, Ward 23, Plot 49.">
+    </div>
+  </div>
 
   <div class="community-modal" id="community-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="community-title">
     <div class="modal-backdrop" data-close-community></div>

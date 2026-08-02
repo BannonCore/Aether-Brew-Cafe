@@ -179,54 +179,11 @@ document.addEventListener("keydown",event=>{
 });
 
 
+
 const eventsModal=document.getElementById("events-modal");
-const eventsList=document.getElementById("events-list");
-const eventDetailsIcon=document.getElementById("event-details-icon");
-const eventDetailsType=document.getElementById("event-details-type");
-const eventDetailsTitle=document.getElementById("event-details-title");
-const eventDetailsSummary=document.getElementById("event-details-summary");
-const eventDetailsExpect=document.getElementById("event-details-expect");
-const eventDetailsSchedule=document.getElementById("event-details-schedule");
-let activeEventId="coffee-conversation";
 
-function renderEventList(){
-  eventsList.innerHTML=window.AETHER_EVENTS.map(event=>`
-    <button class="event-card ${event.id===activeEventId?"active":""}" type="button" data-event-id="${event.id}" role="listitem">
-      <span class="event-card-icon" aria-hidden="true">${event.icon}</span>
-      <span>
-        <small>${event.type}</small>
-        <strong>${event.title}</strong>
-      </span>
-    </button>
-  `).join("");
-
-  eventsList.querySelectorAll(".event-card").forEach(card=>{
-    card.addEventListener("click",()=>selectEvent(card.dataset.eventId));
-  });
-}
-
-function selectEvent(id){
-  const event=window.AETHER_EVENTS.find(item=>item.id===id)||window.AETHER_EVENTS[0];
-  activeEventId=event.id;
-  eventDetailsIcon.textContent=event.icon;
-  eventDetailsType.textContent=event.type;
-  eventDetailsTitle.textContent=event.title;
-  eventDetailsSummary.textContent=event.summary;
-  eventDetailsExpect.textContent=event.expect;
-  eventDetailsSchedule.textContent=event.schedule;
-
-  eventsList.querySelectorAll(".event-card").forEach(card=>{
-    const active=card.dataset.eventId===event.id;
-    card.classList.toggle("active",active);
-    card.setAttribute("aria-pressed",String(active));
-  });
-}
-
-function openEvents(eventId,trigger){
+function openEvents(trigger){
   lastFocused=trigger;
-  activeEventId=eventId||"coffee-conversation";
-  renderEventList();
-  selectEvent(activeEventId);
   eventsModal.classList.add("open");
   eventsModal.setAttribute("aria-hidden","false");
   lockPage();
@@ -241,7 +198,7 @@ function closeEvents(){
 }
 
 document.querySelectorAll(".events-trigger").forEach(button=>{
-  button.addEventListener("click",()=>openEvents(button.dataset.event,button));
+  button.addEventListener("click",()=>openEvents(button));
 });
 document.querySelectorAll("[data-close-events]").forEach(element=>{
   element.addEventListener("click",closeEvents);
@@ -432,5 +389,33 @@ visitCopyButton?.addEventListener("click",async()=>{
 document.addEventListener("keydown",event=>{
   if(event.key==="Escape"&&visitModal.classList.contains("open")){
     closeVisitPopup();
+  }
+});
+
+
+const flyerLightbox=document.getElementById("flyer-lightbox");
+const featuredFlyerButton=document.getElementById("featured-flyer-button");
+
+function openFlyerLightbox(){
+  flyerLightbox.classList.add("open");
+  flyerLightbox.setAttribute("aria-hidden","false");
+  document.body.classList.add("modal-open");
+  flyerLightbox.querySelector(".flyer-lightbox-close").focus();
+}
+
+function closeFlyerLightbox(){
+  flyerLightbox.classList.remove("open");
+  flyerLightbox.setAttribute("aria-hidden","true");
+  document.body.classList.remove("modal-open");
+  featuredFlyerButton?.focus();
+}
+
+featuredFlyerButton?.addEventListener("click",openFlyerLightbox);
+document.querySelectorAll("[data-close-flyer]").forEach(element=>{
+  element.addEventListener("click",closeFlyerLightbox);
+});
+document.addEventListener("keydown",event=>{
+  if(event.key==="Escape"&&flyerLightbox?.classList.contains("open")){
+    closeFlyerLightbox();
   }
 });
